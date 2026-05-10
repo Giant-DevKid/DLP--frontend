@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 
 type User = {
-	full_name: string;
+	first_name: string;
+	last_name: string;
 	email: string;
 	user_type: string;
 	school?: string;
@@ -54,13 +55,15 @@ export default function ProfilePage() {
 		);
 	}
 
-	const initials = user.full_name
+	const full_name = `${user.first_name } ${user.last_name}`
+	const initials = full_name
 		?.split(" ")
 		.map((name) => name[0])
 		.join("")
 		.slice(0, 2)
 		.toUpperCase();
 
+	
 	return (
 		<div className="min-h-screen bg-gray-50 py-10 px-4">
 			<div className="max-w-2xl mx-auto">
@@ -74,7 +77,7 @@ export default function ProfilePage() {
 
 						<div className="flex-1">
 							<h1 className="text-2xl font-semibold text-gray-900">
-								{user.full_name}
+								{user.first_name} {user.last_name}
 							</h1>
 							<p className="text-gray-500 mt-1">{user.email}</p>
 
@@ -91,7 +94,7 @@ export default function ProfilePage() {
 						</h2>
 
 						<div className="space-y-1">
-							<InfoRow label="Full Name" value={user.full_name} />
+							<InfoRow label="Full Name" value={full_name} />
 							<InfoRow label="Email Address" value={user.email} />
 							<InfoRow label="User Type" value={user.user_type} />
 
