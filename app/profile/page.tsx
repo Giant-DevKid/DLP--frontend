@@ -6,6 +6,7 @@ type User = {
 	first_name: string;
 	last_name: string;
 	email: string;
+	phone_number: string;
 	user_type: string;
 	school?: string;
 	subject?: string;
@@ -96,6 +97,7 @@ export default function ProfilePage() {
 						<div className="space-y-1">
 							<InfoRow label="Full Name" value={full_name} />
 							<InfoRow label="Email Address" value={user.email} />
+							<InfoRow label="Phone Number" value={user.phone_number} />
 							<InfoRow label="User Type" value={user.user_type} />
 
 							{user.school && (
